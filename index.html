@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <title>First Anniversary</title>
+
+    <style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,.55),
+            rgba(0,0,0,.55)
+        ),
+        url("061326.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+
+.log-container{
+    width:420px;
+    padding:25px;
+    
+
+    background:rgba(255,248,248,.90);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+
+    border:1px solid rgba(139,30,45,.20);
+    border-radius:22px;
+
+    text-align:center;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.20);
+
+    animation:floatCard 3s ease-in-out infinite;
+}
+
+@keyframes floatCard{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-6px);
+    }
+}
+
+.anniv-title{
+    font-family:"Great Vibes", cursive;
+    font-size:52px;
+    font-weight:400;
+    color:#6D1623;
+    margin-bottom:12px;
+    letter-spacing:1px;
+    text-shadow:2px 2px 8px rgba(109,22,35,.15);
+}
+
+.question1{
+    color:#705454;
+    font-size:15px;
+    margin-bottom:28px;
+}
+
+#anniv-date{
+    width:100%;
+    padding:15px;
+
+    background:#fff;
+
+    border:1px solid #D8B8BC;
+    border-radius:12px;
+
+    outline:none;
+
+    text-align:center;
+    font-size:16px;
+    color:#4A2A2A;
+
+    transition:.25s;
+}
+
+#anniv-date::placeholder{
+    color:#A68C8C;
+}
+
+#anniv-date:focus{
+    border-color:#8B1E2D;
+    box-shadow:0 0 0 4px rgba(139,30,45,.18);
+}
+
+.unlock-btn{
+    width:100%;
+    margin-top:18px;
+    padding:15px;
+
+    border:none;
+    border-radius:12px;
+
+    background:linear-gradient(
+        135deg,
+        #A52A3A,
+        #8B1E2D,
+        #6D1623
+    );
+
+    color:white;
+    font-size:16px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.unlock-btn:hover{
+    transform:translateY(-3px);
+
+    box-shadow:0 12px 28px rgba(109,22,35,.40);
+}
+
+.unlock-btn:active{
+    transform:scale(.98);
+}
+
+#clue{
+    margin-top:18px;
+    min-height:20px;
+    color:#705454;
+    font-size:14px;
+}
+
+@media(max-width:500px){
+
+    .log-container{
+        width:90%;
+        padding:35px 25px;
+    }
+
+    .anniv-title{
+        font-size:25px;
+    }
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="log-container">
+
+        <h1 class="anniv-title">
+            For Loveyyy!
+        </h1>
+
+        <p class="question1">
+            Enter our Anniversary
+        </p>
+
+        <input
+            type="password"
+            id="anniv-date"
+            placeholder="••••••"
+            maxlength="6">
+
+        <button
+            class="unlock-btn"
+            onclick="enterLock()">
+            Unlock
+        </button>
+
+        <p id="clue"></p>
+
+    </div>
+
+    <script>
+
+        function enterLock(){
+
+            const code = "071625";
+            const userCode = document.getElementById("anniv-date").value;
+
+            if(userCode === code){
+                localStorage.setItem("playMusic", "true");
+                window.location.href = "home.html";
+            }else{
+                document.getElementById("clue").textContent = "Hint: mm/dd/yy";
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
